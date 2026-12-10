@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriLunch - Almuerzos Escolares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado Superior -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="logo">🥗 NutriLunch</div>
+      <button type="button" class="menu-btn" id="btn-quick-reserve" aria-label="Ir a reservar">☰</button>
+    </div>
+  </header>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Contenedor Principal Centrado -->
+  <main class="main-wrapper">
+
+    <!-- SECCIÓN 1: INICIO (Menú Semanal con ingredientes y alérgenos) -->
+    <section id="sec-inicio" class="app-section active-section">
+      <div class="section-title-row">
+        <div class="title-with-bar">
+          <span class="accent-bar"></span>
+          <h1>Menú de la semana</h1>
+        </div>
+        <span class="pill-counter" id="menu-counter">4 platos</span>
+      </div>
+
+      <div class="filter-box">
+        <label for="filtro-dia">Filtrar por día</label>
+        <select id="filtro-dia" class="select-control">
+          <option value="Todos">Todos los días (Lun - Vie)</option>
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+        </select>
+      </div>
+
+      <div id="menu-list" class="cards-stack"></div>
+    </section>
+
+    <!-- SECCIÓN 2: RESERVA (Pedido para uno o más hijos) -->
+    <section id="sec-reserva" class="app-section">
+      <div class="section-title-row">
+        <div class="title-with-bar">
+          <span class="accent-bar"></span>
+          <h2>Reservar almuerzo</h2>
+        </div>
+        <span class="pill-counter">1 o más hijos</span>
+      </div>
+
+      <form id="form-reserva" class="form-card">
+        <div class="field-group">
+          <label>Seleccionar uno o más hijos:</label>
+          <div class="children-selector">
+            <label class="child-checkbox-card">
+              <input type="checkbox" name="hijos" value="Mateo" checked>
+              <div class="child-details">
+                <strong>👦 Mateo (4° Primaria)</strong>
+                <span class="allergy-tag-mini">⚠️ Alergia: Frutos secos</span>
+              </div>
+            </label>
+
+            <label class="child-checkbox-card">
+              <input type="checkbox" name="hijos" value="Sofía">
+              <div class="child-details">
+                <strong>👧 Sofía (1° Primaria)</strong>
+                <span class="safe-tag-mini">Sin alergias registradas</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="select-plato">Plato elegido para el pedido</label>
+          <select id="select-plato" class="select-control">
+            <option value="0">Lunes: Tallarines Verdes con Bistec (⚠️ Frutos secos)</option>
+            <option value="1">Martes: Arroz con Pollo y Ensalada (✅ Libre de alérgenos)</option>
+            <option value="2">Miércoles: Lomo Saltado Clásico (⚠️ Gluten y soya)</option>
+            <option value="3">Jueves: Pescado a la Plancha con Puré (⚠️ Pescado)</option>
+          </select>
+        </div>
+
+        <!-- Banner dinámico de advertencia de alérgenos -->
+        <div id="allergy-banner" class="allergy-banner" role="alert">
+          <span class="banner-icon">🚨</span>
+          <div>
+            <strong id="allergy-title">Alerta crítica de alergia:</strong>
+            <p id="allergy-desc">Mateo es alérgico a los frutos secos.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit-order">Confirmar pedido (1 hijo)</button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN 3: PEDIDO (Estados y Cancelación hasta 8:00 a. m.) -->
+    <section id="sec-pedido" class="app-section">
+      <div class="section-title-row">
+        <div class="title-with-bar">
+          <span class="accent-bar"></span>
+          <h2>Mis pedidos</h2>
+        </div>
+        <span class="pill-counter" id="orders-counter">3 registrados</span>
+      </div>
+
+      <!-- Control de regla horaria (8:00 a. m.) -->
+      <div class="time-policy-box">
+        <div class="time-policy-text">
+          <strong>⏰ Regla de cancelación:</strong> Hasta las <strong>8:00 a. m.</strong> del mismo día.
+          <span id="clock-status" class="clock-badge">Hora actual simulada: 07:15 a. m. (En plazo)</span>
+        </div>
+        <button type="button" id="btn-toggle-time" class="btn-time-sim">Simular pasar 8:00 a. m.</button>
+      </div>
+
+      <div id="orders-list" class="cards-stack"></div>
+    </section>
+
+  </main>
+
+  <!-- Barra de Navegación Inferior Fija -->
+  <nav class="bottom-nav" aria-label="Menú inferior">
+    <button type="button" class="bottom-item active" data-target="sec-inicio">
+      <span class="nav-icon">🏠</span>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="bottom-item" data-target="sec-reserva">
+      <span class="nav-icon">📅</span>
+      <span>Reserva</span>
+    </button>
+    <button type="button" class="bottom-item" data-target="sec-pedido">
+      <span class="nav-icon">🧾</span>
+      <span id="nav-pedido-label">Pedido (3)</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
